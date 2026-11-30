@@ -1,0 +1,30 @@
+{
+  "applicationNodes": [ 
+    {
+      "translationPath": "assets/i18n/",
+      "behaviorURI": "REST-API-application-node.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "com-universal-robots-rest-api-connector-rest-api-application-node"
+    }
+    ],
+  "programNodes": [ 
+    {
+      "excludeFromToolbox": false,
+      "translationPath": "assets/i18n/",
+      "iconURI": "assets/icons/rest_api_connector.svg",
+      "behaviorURI": "REST-API-program-node.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "com-universal-robots-rest-api-connector-rest-api-program-node"
+    }],
+  "smartSkills": [],
+  "sidebarItems": [ 
+    {
+      "name": "com-universal-robots-rest-api-connector-rest-api-sidebar",
+      "iconURI": "assets/icons/rest_api_connector.svg",
+      "presenterURI": "main.js",
+      "componentTagName": "com-universal-robots-rest-api-connector-rest-api-sidebar",
+      "behaviorURI": "REST-API-sidebar.worker.js",
+      "translationPath": "assets/i18n/"
+    }],
+  "operatorScreens": []
+}

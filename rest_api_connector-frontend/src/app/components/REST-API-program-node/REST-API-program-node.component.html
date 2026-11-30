@@ -1,0 +1,89 @@
+@if (contributedNode?.parameters; as parameters) {
+    <div class="inline-component">
+        <ur-dropdown
+            data-testid="variable-dropdown"
+            [label]="'presenter.rest-api.program.variable' | translate"
+            [options]="variableOptions"
+            [selectedOption]="variableSelection"
+            [placeholder]="'presenter.rest-api.program.selectVariable' | translate"
+            [allowsOptionCreation]="true"
+            [validators]="[variableNameValidator]"
+            [createLabel]="variableCreateLabel"
+            [createLabelIcon]="variableCreateIcon"
+            [createValue]="variableSelection || ''"
+            bindValue="value"
+            (optionAdd)="createVariable($event)"
+            (selectionChange)="selectVariable($event)"
+            (opened)="refreshVariableCreateLabel()"
+        ></ur-dropdown>
+        <ur-dropdown
+            data-testid="server-dropdown"
+            [label]="'presenter.rest-api.program.server' | translate"
+            [options]="serverOptions"
+            [selectedOption]="serverSelection"
+            [placeholder]="'presenter.rest-api.program.selectServer' | translate"
+            bindValue="value"
+            (selectionChange)="selectServer($event)"
+        ></ur-dropdown>
+        <ur-dropdown
+            data-testid="command-dropdown"
+            [label]="'presenter.rest-api.program.command' | translate"
+            [options]="commandOptions"
+            [selectedOption]="commandSelection"
+            [placeholder]="'presenter.rest-api.program.selectCommand' | translate"
+            bindValue="value"
+            (selectionChange)="selectCommand($event)"
+        ></ur-dropdown>
+        @if (showCustomFields) {
+            <ur-button type="cta" data-testid="configure-button" (handleClick)="openCustomRequestDialog()">
+                {{ 'presenter.rest-api.program.configure' | translate }}
+            </ur-button>
+        }
+        @if (fieldsInDialog) {
+            <ur-icon-button
+                data-testid="fields-button"
+                type="default"
+                size="small"
+                icon="dots-three-more"
+                (handleClick)="openCommandFieldsDialog()"
+            ></ur-icon-button>
+        } @else {
+            @for (field of pathFields; track field.key) {
+                <ur-tab-input
+                    [attr.data-testid]="'path-field-' + field.key"
+                    type="text"
+                    valueType="string"
+                    [label]="fieldLabel(field.key)"
+                    [tabInputValue]="pathFieldInput(field)"
+                    [variables]="missionVariables"
+                    [disabledTabs]="missionDisabledTabs"
+                    (valueChanged)="setPathField(field, $event)"
+                ></ur-tab-input>
+            }
+            @for (field of bodyFields; track field.key) {
+                <ur-tab-input
+                    [attr.data-testid]="'body-field-' + field.key"
+                    type="text"
+                    valueType="string"
+                    [label]="bodyFieldLabel(field)"
+                    [tabInputValue]="bodyFieldInput(field)"
+                    [variables]="missionVariables"
+                    [disabledTabs]="missionDisabledTabs"
+                    (valueChanged)="setBodyField(field, $event)"
+                ></ur-tab-input>
+            }
+        }
+        @if (showMissionField) {
+            <ur-tab-input
+                data-testid="mission-field"
+                type="text"
+                valueType="string"
+                [label]="'presenter.rest-api.mission' | translate"
+                [tabInputValue]="missionInput"
+                [variables]="missionVariables"
+                [disabledTabs]="missionDisabledTabs"
+                (valueChanged)="setMission($event)"
+            ></ur-tab-input>
+        }
+    </div>
+}

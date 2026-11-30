@@ -1,0 +1,114 @@
+<section class="sidebar">
+    <div class="sidebar-dropdown-panels ur-dropdown-panel-container"></div>
+    @if (connections.length === 0) {
+        <p data-testid="empty-connections">{{ 'presenter.rest-api.empty' | translate }}</p>
+    }
+    <ur-dropdown
+        data-testid="server-dropdown"
+        [label]="'presenter.rest-api.program.server' | translate"
+        [options]="serverOptions"
+        [selectedOption]="serverSelection"
+        [placeholder]="'presenter.rest-api.program.selectServer' | translate"
+        [required]="false"
+        bindValue="value"
+        (selectionChange)="selectServer($event)"
+    ></ur-dropdown>
+    <ur-dropdown
+        data-testid="command-dropdown"
+        [label]="'presenter.rest-api.program.command' | translate"
+        [options]="commandOptions"
+        [disabled]="!selectedConnection"
+        [selectedOption]="commandSelection"
+        [placeholder]="'presenter.rest-api.program.selectCommand' | translate"
+        [required]="false"
+        bindValue="value"
+        (selectionChange)="selectCommand($event)"
+    ></ur-dropdown>
+    @if (showCustomFields) {
+        <ur-dropdown
+            data-testid="method-dropdown"
+            [label]="'presenter.rest-api.method' | translate"
+            [options]="httpMethods"
+            [required]="false"
+            [selectedOption]="method"
+            (selectionChange)="setMethod($event)"
+        ></ur-dropdown>
+        <ur-input
+            data-testid="path-input"
+            [label]="'presenter.rest-api.path' | translate"
+            [value]="path"
+            (valueChanged)="setPath($event)"
+        ></ur-input>
+    }
+    @for (field of pathFields; track field.key) {
+        <ur-tab-input
+            [attr.data-testid]="'path-field-' + field.key"
+            type="text"
+            valueType="string"
+            [label]="fieldLabel(field.key)"
+            [tabInputValue]="pathFieldInput(field)"
+            [variables]="fieldVariables"
+            [disabledTabs]="fieldDisabledTabs"
+            (valueChanged)="setPathField(field, $event)"
+        ></ur-tab-input>
+    }
+    @for (field of bodyFields; track field.key) {
+        <ur-tab-input
+            [attr.data-testid]="'body-field-' + field.key"
+            type="text"
+            valueType="string"
+            [label]="bodyFieldLabel(field)"
+            [tabInputValue]="bodyFieldInput(field)"
+            [variables]="fieldVariables"
+            [disabledTabs]="fieldDisabledTabs"
+            (valueChanged)="setBodyField(field, $event)"
+        ></ur-tab-input>
+    }
+    @if (showBodyField) {
+        <div class="body-field" data-testid="body-field">
+            <ur-textarea
+                [label]="'presenter.rest-api.body' | translate"
+                [value]="body"
+                [rows]="3"
+                (valueChanged)="setBody($event)"
+            ></ur-textarea>
+        </div>
+    }
+    @if (showMissionField) {
+        <ur-input
+            data-testid="mission-field"
+            [label]="'presenter.rest-api.mission' | translate"
+            [value]="missionId"
+            (valueChanged)="setMission($event)"
+        ></ur-input>
+    }
+    <ur-button
+        type="cta"
+        data-testid="send-button"
+        [disabled]="!canSend || sending"
+        (handleClick)="send()"
+    >
+        {{ 'presenter.rest-api.sidebar.send' | translate }}
+    </ur-button>
+    @if (log.length) {
+        <div class="log" data-testid="log">
+            @for (entry of log; track entry.id) {
+                <article class="log-entry" data-testid="log-entry">
+                    <time class="log-time" data-testid="log-time">{{ entry.sentAt }}</time>
+                    @if (entry.sentText) {
+                        <div class="response" data-testid="sent">
+                            <span>{{ 'presenter.rest-api.sidebar.sent' | translate }}</span>
+                            <pre>{{ entry.sentText }}</pre>
+                        </div>
+                    }
+                    @if (entry.responseText) {
+                        <div class="response" data-testid="response">
+                            <span>{{ 'presenter.rest-api.sidebar.response' | translate }}</span>
+                            <pre>{{ entry.responseText }}</pre>
+                        </div>
+                    }
+                </article>
+            }
+        </div>
+    }
+</section>

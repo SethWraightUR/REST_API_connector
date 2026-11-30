@@ -1,0 +1,24 @@
+@if (inputData) {
+    <div class="custom-request-dialog">
+        <ur-dropdown
+            data-testid="method-dropdown"
+            [label]="'presenter.rest-api.method' | translate"
+            [options]="httpMethods"
+            [selectedOption]="request.method"
+            (selectionChange)="setMethod($event)"
+        ></ur-dropdown>
+        <ur-input
+            data-testid="path-input"
+            [label]="'presenter.rest-api.path' | translate"
+            [value]="request.path"
+            (valueChanged)="setPath($event)"
+        ></ur-input>
+        <ur-textarea
+            data-testid="body-field"
+            [label]="'presenter.rest-api.body' | translate"
+            [value]="request.body"
+            [rows]="4"
+            (valueChanged)="setBody($event)"
+        ></ur-textarea>
+    </div>
+}

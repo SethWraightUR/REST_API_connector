@@ -1,0 +1,200 @@
+@import '../../../styles.scss';
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  // The application page clips overflow. This presenter is the flexible content
+  // area under the 64px contribution title and above the page's bottom padding,
+  // so it has to stay inside that box. The columns scroll; the page does not.
+  max-height: calc(var(--content-height) - var(--spacing-05) - 64px);
+  overflow: hidden;
+}
+
+.component {
+  display: grid;
+  grid-template-columns: minmax(16rem, 28rem);
+  gap: var(--spacing-06);
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: var(--spacing-05) var(--spacing-05) var(--spacing-07);
+  background-color: var(--color-background-level-01);
+
+  &.has-selection {
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  }
+}
+
+// Same raised panels the Operator Screen uses to separate regions.
+.tile {
+  background-color: var(--color-background-level-02);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-01);
+  box-sizing: border-box;
+  padding: var(--spacing-05);
+}
+
+.nav,
+.details {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.nav,
+.nav-head,
+.connection-list,
+.command-list,
+.fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav,
+.fields {
+  gap: var(--spacing-05);
+}
+
+.nav-head {
+  gap: var(--spacing-03);
+}
+
+h3 {
+  margin: 0;
+}
+
+.actions,
+.command-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-03);
+  align-items: center;
+}
+
+.connection-frame {
+  border: 1px solid var(--color-border-separator);
+  border-radius: var(--border-radius-small);
+  overflow: hidden;
+  background-color: var(--color-background-interactive-default);
+}
+
+.connection-list {
+  gap: 0;
+}
+
+.connection-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  border-bottom: 1px solid var(--color-border-separator);
+  background-color: transparent;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: var(--color-background-interactive-active);
+  }
+
+  &.is-selected {
+    background-color: var(--color-background-interactive-active);
+
+    .connection-name {
+      font-weight: 600;
+    }
+
+    .connection-mark {
+      border-color: var(--color-background-interactive-cta-default);
+      background:
+        radial-gradient(circle, var(--color-background-interactive-cta-default) 0 5px, transparent 5.5px);
+    }
+  }
+
+  &.is-selected:hover {
+    background-color: var(--color-background-interactive-hover);
+  }
+}
+
+.connection-select {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--spacing-03) var(--spacing-04);
+  border: 0;
+  background: transparent;
+  color: var(--color-font-primary);
+  font-family: var(--font-family-title);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focused);
+    outline-offset: -2px;
+  }
+}
+
+.connection-mark {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-border-separator);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.connection-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.connection-name,
+.connection-host {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.connection-host {
+  color: var(--color-font-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.connection-delete {
+  display: flex;
+  justify-content: flex-end;
+  justify-self: end;
+}
+
+.command {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  padding-bottom: var(--spacing-05);
+  border-bottom: 1px solid var(--color-border-separator);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.command-route,
+.endpoint {
+  font-family: monospace;
+}

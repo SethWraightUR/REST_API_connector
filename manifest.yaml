@@ -1,0 +1,21 @@
+metadata:
+  vendorID: "com.universal-robots"
+  urcapID: "rest_api_connector"
+  vendorName: "Universal Robots"
+  urcapName: "REST API Connector"
+  version: 1.0.0
+artifacts:
+  webArchives:
+  - id: "rest_api_connector-frontend"
+    folder: "rest_api_connector-frontend"
+  
+  containers:
+  - id: "rest_api_connector-backend"
+    image: "rest_api_connector-backend:latest"
+    ingress:
+      - id: xmlrpc
+        containerPort: 40405
+        protocol: http
+        proxyUrl: /
+    startup: auto
+  

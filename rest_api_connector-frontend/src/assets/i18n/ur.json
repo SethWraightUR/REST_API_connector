@@ -1,0 +1,110 @@
+{
+  "application": {
+    "nodes": {
+      "com-universal-robots-rest-api-connector-rest-api-application-node": {
+        "title": "REST API",
+        "supportiveText": "UR, MiR, and other servers"
+      }
+    }
+  },
+  "program": {
+    "tree": {
+      "nodes": {
+        "com-universal-robots-rest-api-connector-rest-api-program-node": "REST request"
+      }
+    }
+  },
+  "program-node-labels": {
+    "REST-API-program-node": {
+      "nodeTitle": "{{variable}}:",
+      "subTitle": "{{server}}: {{command}}"
+    }
+  },
+  "sidebar-items": {
+    "com-universal-robots-rest-api-connector-rest-api-sidebar": {
+      "title": "REST API"
+    }
+  },
+  "presenter": {
+    "rest-api": {
+      "connections": "Servers",
+      "addUr": "Add UR",
+      "addMir": "Add MiR",
+      "addOther": "Add other",
+      "empty": "No servers yet.",
+      "deleteConnection": "Delete",
+      "deleteServer": {
+        "title": "Delete server",
+        "text": "Delete {{name}}? This cannot be undone.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "name": "Name",
+      "nameTaken": "Another server already uses this name.",
+      "nameRequired": "Enter a server name.",
+      "commandNameTaken": "Another custom command on this server already uses this name.",
+      "commandNameRequired": "Enter a command name.",
+      "nameTooLong": "Use at most {{max}} characters.",
+      "kind": "Server type",
+      "host": "Host",
+      "token": "Token",
+      "username": "Username",
+      "password": "Password",
+      "scheme": "Scheme",
+      "port": "Port",
+      "basePath": "Base path",
+      "authType": "Authentication",
+      "apiKeyHeader": "Header name",
+      "apiKeyValue": "API key",
+      "commands": "Commands",
+      "addCommand": "Add command",
+      "deleteCommand": "Delete command",
+      "noCommands": "No commands yet.",
+      "method": "Method",
+      "path": "Path",
+      "body": "Body",
+      "mission": "Mission",
+      "fields": {
+        "name": "Name",
+        "title": "Title",
+        "message": "Message",
+        "time": "Time",
+        "vendor_id": "Vendor id",
+        "product_code": "Product code"
+      },
+      "kinds": {
+        "ur": "UR",
+        "mir": "MiR",
+        "other": "Other"
+      },
+      "auth": {
+        "none": "None",
+        "basic": "Basic",
+        "bearer": "Bearer token",
+        "apiKey": "API key header"
+      },
+      "program": {
+        "server": "Server",
+        "command": "Command",
+        "custom": "Custom",
+        "configure": "Configure",
+        "configureTitle": "Configure custom request",
+        "configureTitleCommand": "Configure command",
+        "configureConfirm": "Save",
+        "variable": "Variable",
+        "selectVariable": "Select a variable",
+        "newVariable": "New",
+        "renameVariable": "Rename",
+        "variableNameInvalid": "Enter a valid variable name.",
+        "variableNameTaken": "A variable with this name already exists.",
+        "selectServer": "Select a server",
+        "selectCommand": "Select a command"
+      },
+      "sidebar": {
+        "send": "Send",
+        "sent": "Sent",
+        "response": "Response"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+@use 'designtokens' as tokens;  /* You can add global styles to this file, and also import other style files */
+
+// The program tree sets the secondary label to a 13px font inside a 20px line,
+// the same box the 16px text uses. That leaves the smaller glyphs above the
+// baseline of the node title. Nudge only this node's secondary line down by
+// one spacing step so it sits on that baseline.
+[data-testid='com-universal-robots-rest-api-connector-rest-api-program-node'] .program-label p.secondary {
+  position: relative;
+  top: var(--spacing-01);
+}

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+target/
+rest_api_connector-frontend/dist/
+rest_api_connector-backend/dist/
+
+# Test output
+coverage/
+rest_api_connector-frontend/coverage/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor and OS
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Angular build cache
+.angular/

@@ -1,0 +1,28 @@
+@if (inputData) {
+    <div class="command-fields-dialog">
+        @for (field of fields.pathFields; track field.key) {
+            <ur-tab-input
+                [attr.data-testid]="'path-field-' + field.key"
+                type="text"
+                valueType="string"
+                [label]="field.label"
+                [tabInputValue]="field.input"
+                [variables]="inputData.variables"
+                [disabledTabs]="inputData.disabledTabs"
+                (valueChanged)="setField(field, $event)"
+            ></ur-tab-input>
+        }
+        @for (field of fields.bodyFields; track field.key) {
+            <ur-tab-input
+                [attr.data-testid]="'body-field-' + field.key"
+                type="text"
+                valueType="string"
+                [label]="field.label"
+                [tabInputValue]="field.input"
+                [variables]="inputData.variables"
+                [disabledTabs]="inputData.disabledTabs"
+                (valueChanged)="setField(field, $event)"
+            ></ur-tab-input>
+        }
+    </div>
+}

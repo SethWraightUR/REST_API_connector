@@ -1,0 +1,220 @@
+@if (applicationNode) {
+    <div class="component" [class.has-selection]="selectedConnection">
+        <section class="tile nav">
+            <div class="nav-head">
+                <h3 id="servers-heading">{{ 'presenter.rest-api.connections' | translate }}</h3>
+                <div class="actions">
+                <ur-button type="cta" data-testid="add-ur" (handleClick)="addConnection('ur')">
+                    {{ 'presenter.rest-api.addUr' | translate }}
+                </ur-button>
+                <ur-button type="cta" data-testid="add-mir" (handleClick)="addConnection('mir')">
+                    {{ 'presenter.rest-api.addMir' | translate }}
+                </ur-button>
+                <ur-button type="cta" data-testid="add-other" (handleClick)="addConnection('other')">
+                    {{ 'presenter.rest-api.addOther' | translate }}
+                </ur-button>
+                </div>
+            </div>
+
+            @if (applicationNode.connections.length === 0) {
+                <p data-testid="empty-connections">{{ 'presenter.rest-api.empty' | translate }}</p>
+            }
+
+            @if (applicationNode.connections.length > 0) {
+                <div class="connection-frame">
+                    <div class="connection-list" role="listbox" aria-labelledby="servers-heading">
+                        @for (connection of applicationNode.connections; track connection.id) {
+                            <div class="connection-row" [class.is-selected]="connection.id === selectedConnectionId">
+                                <button
+                                    type="button"
+                                    class="connection-select"
+                                    role="option"
+                                    [attr.aria-selected]="connection.id === selectedConnectionId"
+                                    [attr.data-testid]="'select-' + connection.id"
+                                    (click)="selectConnection(connection.id)"
+                                >
+                                    <span class="connection-mark" aria-hidden="true"></span>
+                                    <span class="connection-copy">
+                                        <span class="connection-name">{{ connection.name }}</span>
+                                        @if (connection.host) {
+                                            <span class="connection-host">{{ connection.host }}</span>
+                                        }
+                                    </span>
+                                </button>
+                                <ur-button
+                                    class="connection-delete"
+                                    type="text"
+                                    [attr.data-testid]="'delete-' + connection.id"
+                                    (handleClick)="deleteConnection(connection.id)"
+                                >
+                                    {{ 'presenter.rest-api.deleteConnection' | translate }}
+                                </ur-button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </section>
+
+        @if (selectedConnection; as connection) {
+            <section class="tile details fields" data-testid="connection-editor">
+                    <h3>{{ connection.name }}</h3>
+                    <ur-input
+                        [label]="'presenter.rest-api.name' | translate"
+                        [value]="nameDraft"
+                        [validators]="serverNameValidators"
+                        (valueChanged)="nameDraft = $event"
+                        (blurred)="commitName(connection)"
+                    ></ur-input>
+                    <ur-dropdown
+                        [label]="'presenter.rest-api.kind' | translate"
+                        [options]="kinds"
+                        [selectedOption]="connection.kind"
+                        [labelFactory]="kindLabel"
+                        (selectionChange)="changeKind(connection, $event)"
+                    ></ur-dropdown>
+                    <ur-input
+                        [label]="'presenter.rest-api.host' | translate"
+                        [value]="connection.host"
+                        (valueChanged)="setText(connection, 'host', $event)"
+                        (blurred)="saveNode()"
+                    ></ur-input>
+
+                    @if (connection.kind !== 'other') {
+                        <p class="endpoint" data-testid="fixed-endpoint">
+                            {{ connection.scheme }}://{{ connection.host }}:{{ connection.port }}{{ connection.basePath }}
+                        </p>
+                    }
+
+                    @if (connection.kind === 'other') {
+                        <ur-dropdown
+                            [label]="'presenter.rest-api.scheme' | translate"
+                            [options]="schemes"
+                            [selectedOption]="connection.scheme"
+                            (selectionChange)="setScheme(connection, $event)"
+                        ></ur-dropdown>
+                        <ur-input
+                            [label]="'presenter.rest-api.port' | translate"
+                            [value]="portDraft"
+                            (valueChanged)="portDraft = $event"
+                            (blurred)="commitPort(connection)"
+                        ></ur-input>
+                        <ur-input
+                            [label]="'presenter.rest-api.basePath' | translate"
+                            [value]="connection.basePath"
+                            (valueChanged)="setText(connection, 'basePath', $event)"
+                            (blurred)="saveNode()"
+                        ></ur-input>
+                        <ur-dropdown
+                            [label]="'presenter.rest-api.authType' | translate"
+                            [options]="authTypes"
+                            [selectedOption]="connection.auth.type"
+                            [labelFactory]="authLabel"
+                            (selectionChange)="setAuthType(connection, $event)"
+                        ></ur-dropdown>
+                        @if (connection.auth.type === 'apiKey') {
+                            <ur-input
+                                [label]="'presenter.rest-api.apiKeyHeader' | translate"
+                                [value]="authField(connection, 'header')"
+                                (valueChanged)="setAuthField(connection, 'header', $event)"
+                                (blurred)="saveNode()"
+                            ></ur-input>
+                            <ur-input
+                                type="password"
+                                [label]="'presenter.rest-api.apiKeyValue' | translate"
+                                [value]="authField(connection, 'value')"
+                                (valueChanged)="setAuthField(connection, 'value', $event)"
+                                (blurred)="saveNode()"
+                            ></ur-input>
+                        }
+                    }
+
+                    @if (connection.auth.type === 'bearer') {
+                        <ur-input
+                            type="password"
+                            [label]="'presenter.rest-api.token' | translate"
+                            [value]="authField(connection, 'token')"
+                            (valueChanged)="setAuthField(connection, 'token', $event)"
+                            (blurred)="saveNode()"
+                        ></ur-input>
+                    }
+                    @if (connection.auth.type === 'basic') {
+                        <ur-input
+                            [label]="'presenter.rest-api.username' | translate"
+                            [value]="authField(connection, 'username')"
+                            (valueChanged)="setAuthField(connection, 'username', $event)"
+                            (blurred)="saveNode()"
+                        ></ur-input>
+                        <ur-input
+                            type="password"
+                            [label]="'presenter.rest-api.password' | translate"
+                            [value]="authField(connection, 'password')"
+                            (valueChanged)="setAuthField(connection, 'password', $event)"
+                            (blurred)="saveNode()"
+                        ></ur-input>
+                    }
+
+                    <h3>{{ 'presenter.rest-api.commands' | translate }}</h3>
+                    @if (connection.commands.length === 0) {
+                        <p>{{ 'presenter.rest-api.noCommands' | translate }}</p>
+                    }
+
+                    <div class="command-list">
+                        @for (command of connection.commands; track command.id) {
+                            <div class="command" [attr.data-testid]="'command-' + command.presetKey">
+                                @if (command.presetKey !== '') {
+                                    <div class="command-head">
+                                        <ur-toggle-switch
+                                            [toggled]="command.enabled"
+                                            [label]="command.name"
+                                            [attr.data-testid]="'toggle-' + command.presetKey"
+                                            (handleToggle)="onCommandToggle(command, $event)"
+                                        ></ur-toggle-switch>
+                                        <span class="command-route">{{ command.method }} {{ command.path }}</span>
+                                    </div>
+                                }
+                                @if (command.presetKey === '') {
+                                    <ur-input
+                                        [label]="'presenter.rest-api.name' | translate"
+                                        [value]="commandNameDraft(command)"
+                                        [validators]="[commandNameValidator(connection, command)]"
+                                        (valueChanged)="setCommandNameDraft(command, $event)"
+                                        (blurred)="commitCommandName(connection, command)"
+                                    ></ur-input>
+                                    <ur-dropdown
+                                        [label]="'presenter.rest-api.method' | translate"
+                                        [options]="httpMethods"
+                                        [selectedOption]="command.method"
+                                        (selectionChange)="setUserMethod(connection, command, $event)"
+                                    ></ur-dropdown>
+                                    <ur-input
+                                        [label]="'presenter.rest-api.path' | translate"
+                                        [value]="command.path"
+                                        (valueChanged)="updateUserCommand(connection, command, { path: $event })"
+                                        (blurred)="saveNode()"
+                                    ></ur-input>
+                                    <ur-tab-input
+                                        data-testid="command-body"
+                                        type="text"
+                                        valueType="string"
+                                        [label]="'presenter.rest-api.body' | translate"
+                                        [tabInputValue]="bodyInput(command)"
+                                        [variables]="bodyVariables"
+                                        [disabledTabs]="bodyDisabledTabs"
+                                        (valueChanged)="setUserBody(command, $event)"
+                                        (focusout)="saveNode()"
+                                    ></ur-tab-input>
+                                    <ur-button type="text" (handleClick)="deleteUserCommand(connection, command.id)">
+                                        {{ 'presenter.rest-api.deleteCommand' | translate }}
+                                    </ur-button>
+                                }
+                            </div>
+                        }
+                    </div>
+                    <ur-button type="cta" data-testid="add-command" (handleClick)="addUserCommand(connection)">
+                        {{ 'presenter.rest-api.addCommand' | translate }}
+                    </ur-button>
+            </section>
+        }
+    </div>
+}

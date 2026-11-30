@@ -1,0 +1,23 @@
+@import '../../../styles.scss';
+
+// A program node is one row in the program tree. PolyScope X does not give it a second line.
+// The open menu is not drawn here. ur-dropdown places it on the page panel, which this row would clip.
+.inline-component {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  height: 40px;
+  gap: var(--spacing-03);
+}
+
+.inline-component > * {
+  flex: 0 1 auto;
+  min-width: 8rem;
+}
+
+// Custom request details (method, path, body) are edited in a dialog opened by this button,
+// so the row stays the same width for every command.
+.inline-component > ur-button {
+  flex: 0 0 auto;
+  min-width: 0;
+}
